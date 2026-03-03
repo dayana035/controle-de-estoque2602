@@ -1,6 +1,12 @@
 <?php
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../config.php'; //requerimento
+require_once BASE_PATH . '/src/usuario_crud.php'; //feito em 03.03 - fica dentro de '/../config.php'
 
+$usuario = buscarUsuario($conexao); //feito em 03.03
+
+//echo '<pre>'; //pre renderiza os dados
+//var_dump($usuario);
+//echo '</pre>'; 
 
 $titulo = "Usuários |";
 require_once BASE_PATH . '/includes/cabecalho.php';
@@ -27,11 +33,13 @@ require_once BASE_PATH . '/includes/cabecalho.php';
                 </tr>
             </thead>
             <tbody>
-                
+
+<?php foreach ($usuario as $usuario) : ?>
+
                     <tr>
-                        <td>ID do Usuário...</td>
-                        <td>Nome do Usuário...</td>
-                        <td>E-mail do Usuário...</td>
+                        <td><?= $usuario['id'] ?></td>
+                        <td><?= $usuario['nome'] ?></td>
+                         <td><?= $usuario['email'] ?></td>
                         <td class="text-end">
                             <a class="btn btn-warning btn-sm" href="editar.php"><i class="bi bi-pencil-square"></i> Editar</a>
                         </td>
@@ -40,6 +48,8 @@ require_once BASE_PATH . '/includes/cabecalho.php';
                         </td>
                     </tr>
                 
+<?php endforeach;?>
+                    
             </tbody>
         </table>
     </div>
